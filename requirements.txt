@@ -1,0 +1,18 @@
+# Verified working CPU environment (Python 3.11 on Windows 11, Python 3.12 on Linux Docker)
+# Install PyTorch CPU wheel first on Linux/Windows:
+#   pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+torch==2.16.0+cpu
+numpy==2.4.6
+python-chess==1.999
+zstandard==0.26.0
+huggingface-hub==2.8.0
+tqdm==4.70.2
+
+# Note: Install Maia-3 editable from third_party/maia3 (see MODELS_AND_DATA.md):
+#   pip install --no-deps -e third_party/maia3
+
+# Optional for Stage 3 (not yet installed/run):
+# scikit-learn
+# xgboost
+# pandas
+# pyarrow

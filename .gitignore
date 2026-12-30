@@ -1,0 +1,38 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+
+# Third-party clones, binaries, and large model weights
+third_party/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+*.sbn
+*.exe
+*.dll
+*.so
+
+# Raw archives and generated datasets (regenerate with scripts; metadata & summaries are committed)
+*.pgn.zst
+*.zst
+*.jsonl
+*.jsonl.gz
+*.parquet
+*.tmp
+results/stage0_per_ply.csv
+data/stage2/dataset.jsonl
+data/stage2/_*/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
