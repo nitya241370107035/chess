@@ -1,0 +1,35 @@
+{
+  "source": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-11.pgn.zst",
+  "month": "2026-11",
+  "bands": [
+    {
+      "name": "1200_1300",
+      "lo": 1200,
+      "hi": 1299
+    },
+    {
+      "name": "1900_2000",
+      "lo": 1900,
+      "hi": 1999
+    }
+  ],
+  "per_band_target": 500,
+  "collected": {
+    "1200_1300": 500,
+    "1900_2000": 500
+  },
+  "scanned_games": 160567,
+  "skips": {
+    "not_blitz": 94598,
+    "too_short": 32,
+    "bot": 1
+  },
+  "min_plies": 20,
+  "clock_cutoff_sec": 30.0,
+  "stride": 5,
+  "utc_min": "2026.11.01T00:00:05",
+  "utc_max": "2026.11.01T02:12:32",
+  "elapsed_sec": 355.93,
+  "output": "data\\lichess_2026-11_pilot.jsonl",
+  "sha256": "b87010d21e9fbb05217b87f82971547d210b130d6cce3545d9a5e96a0b738d94"
+}
