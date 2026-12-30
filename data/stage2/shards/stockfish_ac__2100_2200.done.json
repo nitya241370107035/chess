@@ -1,0 +1,37 @@
+{
+  "method": "stockfish_ac",
+  "band": "2100_2200",
+  "elo": 2150,
+  "n_games": 300,
+  "short_dropped": 0,
+  "seed": "chessbabel-stage2-v1",
+  "shard_seed": "chessbabel-stage2-v1|stockfish_ac|2100_2200",
+  "nonce": "9fcc8df4bfd2ac450c0be8cd",
+  "runtime": "torch-2.16.0+cpu-cpu-t1-det",
+  "total_plies": 26962,
+  "mean_plies": 89.87,
+  "total_bits_embedded": 43800,
+  "mean_bits_per_game": 146.0,
+  "mean_bits_per_ply": 1.6245,
+  "mean_H_per_ply": 1.6277,
+  "efficiency_vs_H": 0.998,
+  "term_counts": {
+    "resign": 242,
+    "draw": 11,
+    "max_plies": 9,
+    "checkmate": 38
+  },
+  "decode_verified_all": true,
+  "independent_recheck_passed": "10/10",
+  "resign_cfg": {
+    "target_resign_frac": 0.6567,
+    "loss_prob": 0.9,
+    "material_deficit": 4,
+    "min_ply": 22,
+    "streak": 3,
+    "prob": 0.527
+  },
+  "elapsed_sec": 1111.22,
+  "shard_path": "D:\\ChessBabel\\data\\stage2\\shards\\stockfish_ac__2100_2200.jsonl",
+  "sha256": "c68f731b6d5dc9af8a106d85d3df4cae8658bfc2852af3d35a2e6979cb360673"
+}

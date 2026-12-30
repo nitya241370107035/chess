@@ -1,0 +1,294 @@
+{
+  "1100_1200": {
+    "n_games": 300,
+    "term_frac": {
+      "resign": 0.5233,
+      "checkmate": 0.4467,
+      "draw": 0.03
+    },
+    "term_counts": {
+      "resign": 157,
+      "checkmate": 134,
+      "draw": 9
+    },
+    "mean_plies": 62.48,
+    "median_plies": 57.0,
+    "std_plies": 28.01,
+    "p10_p90_plies": [
+      31.0,
+      104.0
+    ],
+    "mean_pre30_plies": 57.27,
+    "top_tcs": [
+      [
+        "300+0",
+        118
+      ],
+      [
+        "180+0",
+        77
+      ],
+      [
+        "180+2",
+        63
+      ],
+      [
+        "300+3",
+        42
+      ]
+    ],
+    "resign_material_median": 6.0,
+    "resign_material_p25_p75": [
+      2.0,
+      10.0
+    ],
+    "resign_ply_p10_med": [
+      28.0,
+      49.0
+    ]
+  },
+  "1300_1400": {
+    "n_games": 300,
+    "term_frac": {
+      "resign": 0.59,
+      "checkmate": 0.36,
+      "draw": 0.05
+    },
+    "term_counts": {
+      "resign": 177,
+      "checkmate": 108,
+      "draw": 15
+    },
+    "mean_plies": 65.04,
+    "median_plies": 59.0,
+    "std_plies": 29.23,
+    "p10_p90_plies": [
+      34.0,
+      106.0
+    ],
+    "mean_pre30_plies": 60.19,
+    "top_tcs": [
+      [
+        "300+0",
+        111
+      ],
+      [
+        "180+0",
+        90
+      ],
+      [
+        "180+2",
+        53
+      ],
+      [
+        "300+3",
+        46
+      ]
+    ],
+    "resign_material_median": 6.0,
+    "resign_material_p25_p75": [
+      2.0,
+      10.0
+    ],
+    "resign_ply_p10_med": [
+      32.0,
+      53.0
+    ]
+  },
+  "1500_1600": {
+    "n_games": 300,
+    "term_frac": {
+      "resign": 0.6533,
+      "checkmate": 0.3233,
+      "draw": 0.0233
+    },
+    "term_counts": {
+      "checkmate": 97,
+      "resign": 196,
+      "draw": 7
+    },
+    "mean_plies": 63.09,
+    "median_plies": 58.0,
+    "std_plies": 26.79,
+    "p10_p90_plies": [
+      33.0,
+      105.10000000000002
+    ],
+    "mean_pre30_plies": 57.86,
+    "top_tcs": [
+      [
+        "180+0",
+        113
+      ],
+      [
+        "300+0",
+        99
+      ],
+      [
+        "180+2",
+        52
+      ],
+      [
+        "300+3",
+        36
+      ]
+    ],
+    "resign_material_median": 5.0,
+    "resign_material_p25_p75": [
+      2.0,
+      9.0
+    ],
+    "resign_ply_p10_med": [
+      32.0,
+      53.0
+    ]
+  },
+  "1700_1800": {
+    "n_games": 300,
+    "term_frac": {
+      "resign": 0.64,
+      "checkmate": 0.31,
+      "draw": 0.05
+    },
+    "term_counts": {
+      "draw": 15,
+      "resign": 192,
+      "checkmate": 93
+    },
+    "mean_plies": 68.61,
+    "median_plies": 64.0,
+    "std_plies": 30.98,
+    "p10_p90_plies": [
+      35.0,
+      103.10000000000002
+    ],
+    "mean_pre30_plies": 63.86,
+    "top_tcs": [
+      [
+        "180+0",
+        147
+      ],
+      [
+        "300+0",
+        67
+      ],
+      [
+        "180+2",
+        57
+      ],
+      [
+        "300+3",
+        28
+      ],
+      [
+        "420+0",
+        1
+      ]
+    ],
+    "resign_material_median": 5.0,
+    "resign_material_p25_p75": [
+      2.0,
+      8.0
+    ],
+    "resign_ply_p10_med": [
+      32.2,
+      61.0
+    ]
+  },
+  "1900_2000": {
+    "n_games": 300,
+    "term_frac": {
+      "resign": 0.7033,
+      "checkmate": 0.2367,
+      "draw": 0.06
+    },
+    "term_counts": {
+      "checkmate": 71,
+      "resign": 211,
+      "draw": 18
+    },
+    "mean_plies": 69.36,
+    "median_plies": 63.0,
+    "std_plies": 28.53,
+    "p10_p90_plies": [
+      38.0,
+      110.10000000000002
+    ],
+    "mean_pre30_plies": 62.42,
+    "top_tcs": [
+      [
+        "180+0",
+        166
+      ],
+      [
+        "180+2",
+        62
+      ],
+      [
+        "300+0",
+        56
+      ],
+      [
+        "300+3",
+        16
+      ]
+    ],
+    "resign_material_median": 4.0,
+    "resign_material_p25_p75": [
+      2.0,
+      7.0
+    ],
+    "resign_ply_p10_med": [
+      37.0,
+      60.0
+    ]
+  },
+  "2100_2200": {
+    "n_games": 300,
+    "term_frac": {
+      "resign": 0.6567,
+      "checkmate": 0.2667,
+      "draw": 0.0767
+    },
+    "term_counts": {
+      "resign": 197,
+      "checkmate": 80,
+      "draw": 23
+    },
+    "mean_plies": 74.47,
+    "median_plies": 70.0,
+    "std_plies": 28.97,
+    "p10_p90_plies": [
+      41.0,
+      113.20000000000005
+    ],
+    "mean_pre30_plies": 65.3,
+    "top_tcs": [
+      [
+        "180+0",
+        187
+      ],
+      [
+        "180+2",
+        57
+      ],
+      [
+        "300+0",
+        48
+      ],
+      [
+        "300+3",
+        8
+      ]
+    ],
+    "resign_material_median": 3.0,
+    "resign_material_p25_p75": [
+      1.0,
+      6.0
+    ],
+    "resign_ply_p10_med": [
+      36.0,
+      66.0
+    ]
+  }
+}

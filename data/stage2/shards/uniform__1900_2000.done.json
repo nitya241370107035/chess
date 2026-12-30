@@ -1,0 +1,43 @@
+{
+  "method": "uniform",
+  "band": "1900_2000",
+  "elo": 1950,
+  "n_games": 300,
+  "short_dropped": 0,
+  "seed": "chessbabel-stage2-v1",
+  "shard_seed": "chessbabel-stage2-v1|uniform|1900_2000",
+  "nonce": "9d4747a6f894b050c2f27a67",
+  "runtime": "torch-2.16.0+cpu-cpu-t1-det",
+  "total_plies": 15429,
+  "mean_plies": 51.43,
+  "total_bits_embedded": 74808,
+  "mean_bits_per_game": 249.36,
+  "mean_bits_per_ply": 4.8485,
+  "mean_H_per_ply": 4.8487,
+  "efficiency_vs_H": 1.0,
+  "max_plies": 500,
+  "match_tc": true,
+  "tc_counts": {
+    "180+0": 154,
+    "180+2": 75,
+    "300+0": 50,
+    "300+3": 21
+  },
+  "term_counts": {
+    "resign": 297,
+    "checkmate": 3
+  },
+  "decode_verified_all": true,
+  "independent_recheck_passed": "10/10",
+  "resign_cfg": {
+    "target_resign_frac": 0.7033,
+    "loss_prob": 0.9,
+    "material_deficit": 4,
+    "min_ply": 22,
+    "streak": 3,
+    "prob": 0.55
+  },
+  "elapsed_sec": 18.25,
+  "shard_path": "D:\\ChessBabel\\data\\stage2\\shards\\uniform__1900_2000.jsonl",
+  "sha256": "ceca0a0bf808b8283df0928d89350eaeab523cf3e0cc8b5dab853516d8516a81"
+}

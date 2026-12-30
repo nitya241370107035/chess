@@ -1,0 +1,71 @@
+{
+  "source": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-10.pgn.zst",
+  "month": "2026-10",
+  "bands": [
+    {
+      "name": "1100_1200",
+      "lo": 1100,
+      "hi": 1199
+    },
+    {
+      "name": "1300_1400",
+      "lo": 1300,
+      "hi": 1399
+    },
+    {
+      "name": "1500_1600",
+      "lo": 1500,
+      "hi": 1599
+    },
+    {
+      "name": "1700_1800",
+      "lo": 1700,
+      "hi": 1799
+    },
+    {
+      "name": "1900_2000",
+      "lo": 1900,
+      "hi": 1999
+    },
+    {
+      "name": "2100_2200",
+      "lo": 2100,
+      "hi": 2199
+    }
+  ],
+  "per_band_target": 300,
+  "collected": {
+    "1100_1200": 300,
+    "1300_1400": 300,
+    "1500_1600": 300,
+    "1700_1800": 300,
+    "1900_2000": 300,
+    "2100_2200": 300
+  },
+  "skip_first": 0,
+  "stride": 1,
+  "band_strides": {
+    "1100_1200": 1,
+    "1300_1400": 2,
+    "1500_1600": 3,
+    "1700_1800": 3,
+    "1900_2000": 2,
+    "2100_2200": 1
+  },
+  "resumed_from_existing_games": 321,
+  "min_plies": 20,
+  "clock_cutoff_sec": 30.0,
+  "scanned_games": 53685,
+  "skips": {
+    "timeout": 5353,
+    "dup_resumed": 321,
+    "not_blitz": 31435,
+    "bot": 135,
+    "too_short": 60,
+    "term_Insufficient material": 2
+  },
+  "utc_min": "2026.10.01T00:00:01",
+  "utc_max": "2026.10.01T00:43:57",
+  "elapsed_sec": 678.51,
+  "sha256": "208c2e388dc92a281f6e513949f8408f803ebdcbf0bdf3ec994425b71cde2513"
+}
