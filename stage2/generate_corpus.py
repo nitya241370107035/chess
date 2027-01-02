@@ -235,7 +235,29 @@ def check_resign(
     return (r < cfg["prob"]), streak
 
 
-def build_stage2_policy(method: str, band: str, sf_nodes: int):
+def stage2_runtime(device: str) -> str:
+    tag = configure_determinism(threads=1)
+    if device == "cpu":
+        return tag
+    import torch
+    if device != "cuda" or not torch.cuda.is_available():
+        raise RuntimeError("CUDA requested but unavailable. Check the PyTorch build and NVIDIA driver.")
+    torch.use_deterministic_algorithms(True)
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cudnn.deterministic = True
+    print(f"[DEVICE] {torch.cuda.get_device_name()} | CUDA {torch.version.cuda} | FP64", flush=True)
+    return f"torch-{torch.__version__}-cuda{torch.version.cuda}-t1-det"
+
+
+def verify_cuda_model(policy) -> None:
+    import torch
+    p = next(policy.model.parameters())
+    if p.device.type != "cuda" or p.dtype != torch.float64:
+        raise RuntimeError(f"Expected CUDA FP64 model, got {p.device} {p.dtype}")
+    print(f"[MODEL] {p.device} {p.dtype}", flush=True)
+
+
+def build_stage2_policy(method: str, band: str, sf_nodes: int, device: str = "cpu"):
     if method == "uniform":
         return UniformLegalPolicy()
     if method == "stockfish_ac":
@@ -245,9 +267,9 @@ def build_stage2_policy(method: str, band: str, sf_nodes: int):
         temp_cp = max(25.0, min(60.0, 65.0 - (elo - 1100) * 0.035))
         return StockfishWeightedPolicy(nodes=sf_nodes, multipv=8, temp_cp=temp_cp)
     if method in ("maia3_ac", "maia3_imec"):
-        return Maia3Policy("maia3-5m", device="cpu", dtype="fp64", use_opening_book=False)
+        return Maia3Policy("maia3-5m", device=device, dtype="fp64", use_opening_book=False)
     if method == "chessmimic_book_imec":
-        return ChessMimicPolicy(band=band, device="cpu", dtype="fp64", use_opening_book=True, book_max_ply=10)
+        return ChessMimicPolicy(band=band, device=device, dtype="fp64", use_opening_book=True, book_max_ply=10)
     raise ValueError(f"Unknown method: {method}")
 
 
@@ -275,16 +297,20 @@ def generate_shard(
     base_sec: float = 180.0,
     inc_sec: float = 2.0,
     overwrite: bool = False,
+    device: str = "cpu",
 ) -> dict:
     shards_dir = out_dir / "shards"
     shards_dir.mkdir(parents=True, exist_ok=True)
     shard_path = shards_dir / f"{method}__{band}.jsonl"
     done_path = shards_dir / f"{method}__{band}.done.json"
 
+    if device == "cuda" and (done_path.exists() or shard_path.exists()):
+        raise FileExistsError(f"CUDA target exists for {method}/{band}. Use a fresh --out-dir or --bands.")
     if done_path.exists() and not overwrite:
         meta = json.loads(done_path.read_text(encoding="utf-8"))
         if (
-            meta.get("n_games") == n_games
+            meta.get("device", "cpu") == device
+            and meta.get("n_games") == n_games
             and meta.get("seed") == seed_str
             and meta.get("max_plies", 220) == max_plies
             and meta.get("match_tc", False) == match_tc
@@ -292,7 +318,7 @@ def generate_shard(
             print(f"[SKIP] {method} | {band} already done ({n_games} games)", flush=True)
             return meta
 
-    runtime_tag = configure_determinism(threads=1)
+    runtime_tag = stage2_runtime(device)
     elo = BAND_ELOS[band]
     shard_seed = f"{seed_str}|{method}|{band}"
     key = derive_key(shard_seed)
@@ -304,7 +330,9 @@ def generate_shard(
 
     print(f"[START] {method} | {band} (elo={elo}, n={n_games}, max_plies={max_plies}, match_tc={match_tc}, resign_mat={resign_cfg['material_deficit']}, resign_p={resign_cfg['prob']})", flush=True)
     t0 = time.time()
-    policy = build_stage2_policy(method, band, sf_nodes=sf_nodes)
+    policy = build_stage2_policy(method, band, sf_nodes=sf_nodes, device=device)
+    if device == "cuda":
+        verify_cuda_model(policy)
 
     stream = InfiniteCipherStream(key, nonce)
     col = ContinuousCollector()
@@ -480,6 +508,7 @@ def generate_shard(
         "shard_seed": shard_seed,
         "nonce": nonce.hex(),
         "runtime": runtime_tag,
+        "device": device,
         "total_plies": total_plies,
         "mean_plies": round(total_plies / len(records), 2) if records else 0.0,
         "total_bits_embedded": total_bits,
@@ -509,6 +538,7 @@ def _worker(task: dict) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Stage 2 matched stego corpus generator.")
+    ap.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     ap.add_argument("--methods", default=",".join(ALL_METHODS))
     ap.add_argument("--bands", default=",".join(BAND_ELOS.keys()))
     ap.add_argument("--per-band", type=int, default=300)
@@ -528,6 +558,16 @@ def main() -> int:
     methods = [m.strip() for m in args.methods.split(",") if m.strip()]
     bands = [b.strip() for b in args.bands.split(",") if b.strip()]
     stats_path = args.out_dir / "real_stats.json"
+    if args.device == "cuda":
+        if not methods or any(m not in ("maia3_ac", "maia3_imec", "chessmimic_book_imec") for m in methods):
+            ap.error("CUDA supports --methods maia3_ac, maia3_imec or chessmimic_book_imec only")
+        if args.workers != 1 or args.overwrite:
+            ap.error("Use --workers 1 and no --overwrite for the CUDA pilot")
+        if args.out_dir.resolve().is_relative_to((ROOT / "data" / "stage2").resolve()):
+            ap.error("Keep CUDA outputs separate. Use --out-dir results/stage2_cuda")
+        stats_path = ROOT / "data" / "stage2" / "real_stats.json"
+        if not stats_path.is_file():
+            ap.error(f"Missing shared ratings data: {stats_path}")
 
     tasks = [
         dict(
@@ -535,7 +575,7 @@ def main() -> int:
             out_dir=args.out_dir, stats_path=stats_path, min_plies=args.min_plies,
             max_plies=args.max_plies, match_tc=(not args.no_match_tc),
             k_bits=args.k_bits, window=args.window, sf_nodes=args.sf_nodes,
-            verify_pgn_sample=args.verify_pgn_sample, overwrite=args.overwrite,
+            verify_pgn_sample=args.verify_pgn_sample, overwrite=args.overwrite, device=args.device,
         )
         for m in methods for b in bands
     ]
