@@ -3,31 +3,31 @@
   "band": "1500_1600",
   "elo": 1550,
   "n_games": 300,
-  "short_dropped": 0,
+  "short_dropped": 2,
   "seed": "chessbabel-stage2-v1",
   "shard_seed": "chessbabel-stage2-v1|chessmimic_book_imec|1500_1600",
   "nonce": "69d05c43c46e295bafe34892",
   "runtime": "torch-2.16.0+cu132-cuda13.2-t1-det",
   "device": "cuda",
-  "total_plies": 20781,
-  "mean_plies": 69.27,
-  "total_bits_embedded": 34064,
-  "mean_bits_per_game": 113.55,
-  "mean_bits_per_ply": 1.6392,
-  "mean_H_per_ply": 2.0488,
-  "efficiency_vs_H": 0.8001,
+  "total_plies": 20615,
+  "mean_plies": 68.72,
+  "total_bits_embedded": 31888,
+  "mean_bits_per_game": 106.29,
+  "mean_bits_per_ply": 1.5468,
+  "mean_H_per_ply": 1.9453,
+  "efficiency_vs_H": 0.7952,
   "max_plies": 500,
   "match_tc": true,
   "tc_counts": {
-    "180+0": 115,
+    "180+0": 114,
     "180+2": 51,
-    "300+0": 96,
+    "300+0": 97,
     "300+3": 38
   },
   "term_counts": {
-    "resign": 220,
-    "checkmate": 65,
-    "draw": 15
+    "resign": 212,
+    "draw": 14,
+    "checkmate": 74
   },
   "decode_verified_all": true,
   "independent_recheck_passed": "5/5",
@@ -39,7 +39,7 @@
     "streak": 4,
     "prob": 0.525
   },
-  "elapsed_sec": 514.49,
-  "shard_path": "results\\stage2_cuda\\shards\\chessmimic_book_imec__1500_1600.jsonl",
-  "sha256": "61e68e96d4a350f89d35820f5448a851571ef46400932a07943d90f4e1a00637"
+  "elapsed_sec": 540.41,
+  "shard_path": "results\\stage2_cuda_cm_fixed\\shards\\chessmimic_book_imec__1500_1600.jsonl",
+  "sha256": "a51b0ec941f92841bbd016e64bf80cfb18617d9ae4c9295d6a21573010d806b4"
 }
