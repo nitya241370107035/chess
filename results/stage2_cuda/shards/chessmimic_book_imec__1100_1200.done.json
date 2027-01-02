@@ -1,0 +1,45 @@
+{
+  "method": "chessmimic_book_imec",
+  "band": "1100_1200",
+  "elo": 1150,
+  "n_games": 300,
+  "short_dropped": 2,
+  "seed": "chessbabel-stage2-v1",
+  "shard_seed": "chessbabel-stage2-v1|chessmimic_book_imec|1100_1200",
+  "nonce": "60c20daa142a4ac990c588d8",
+  "runtime": "torch-2.16.0+cu132-cuda13.2-t1-det",
+  "device": "cuda",
+  "total_plies": 19110,
+  "mean_plies": 63.7,
+  "total_bits_embedded": 32552,
+  "mean_bits_per_game": 108.51,
+  "mean_bits_per_ply": 1.7034,
+  "mean_H_per_ply": 2.1318,
+  "efficiency_vs_H": 0.799,
+  "max_plies": 500,
+  "match_tc": true,
+  "tc_counts": {
+    "180+2": 81,
+    "180+0": 67,
+    "300+0": 118,
+    "300+3": 34
+  },
+  "term_counts": {
+    "resign": 209,
+    "checkmate": 78,
+    "draw": 13
+  },
+  "decode_verified_all": true,
+  "independent_recheck_passed": "5/5",
+  "resign_cfg": {
+    "target_resign_frac": 0.5233,
+    "loss_prob": 0.96,
+    "material_deficit": 6,
+    "min_ply": 30,
+    "streak": 4,
+    "prob": 0.44
+  },
+  "elapsed_sec": 471.67,
+  "shard_path": "results\\stage2_cuda\\shards\\chessmimic_book_imec__1100_1200.jsonl",
+  "sha256": "ae96738b966162644c1891f005176bc9ca9c95e86e9ada8d852e06685a606e70"
+}
