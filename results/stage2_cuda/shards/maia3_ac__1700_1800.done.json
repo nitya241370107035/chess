@@ -1,0 +1,46 @@
+{
+  "method": "maia3_ac",
+  "band": "1700_1800",
+  "elo": 1750,
+  "n_games": 300,
+  "short_dropped": 1,
+  "seed": "chessbabel-stage2-v1",
+  "shard_seed": "chessbabel-stage2-v1|maia3_ac|1700_1800",
+  "nonce": "8f7eee1865a3b640d792ea3a",
+  "runtime": "torch-2.16.0+cu132-cuda13.2-t1-det",
+  "device": "cuda",
+  "total_plies": 24397,
+  "mean_plies": 81.32,
+  "total_bits_embedded": 44544,
+  "mean_bits_per_game": 148.48,
+  "mean_bits_per_ply": 1.8258,
+  "mean_H_per_ply": 1.8255,
+  "efficiency_vs_H": 1.0002,
+  "max_plies": 500,
+  "match_tc": true,
+  "tc_counts": {
+    "180+0": 154,
+    "180+2": 54,
+    "300+3": 21,
+    "300+0": 69,
+    "420+0": 2
+  },
+  "term_counts": {
+    "resign": 165,
+    "checkmate": 112,
+    "draw": 23
+  },
+  "decode_verified_all": true,
+  "independent_recheck_passed": "5/5",
+  "resign_cfg": {
+    "target_resign_frac": 0.64,
+    "loss_prob": 0.93,
+    "material_deficit": 5,
+    "min_ply": 26,
+    "streak": 4,
+    "prob": 0.516
+  },
+  "elapsed_sec": 551.45,
+  "shard_path": "results\\stage2_cuda\\shards\\maia3_ac__1700_1800.jsonl",
+  "sha256": "0c8ea2c20d8ad840408e8f3a447378a0a327c3c1fe4da3d1df19d833fcac64bd"
+}

@@ -125,8 +125,9 @@ def load_common_moves(model_dir: Path) -> dict[str, dict[str, int]]:
             key = obj["fen"]
             moves = obj["moves"]
             if key.startswith("["):
+                fixed_key = "[[]," + key[2:] if key.startswith("[,") else key
                 try:
-                    parsed = json.loads(key)
+                    parsed = json.loads(fixed_key)
                     if isinstance(parsed, list) and len(parsed) == 2:
                         fen_only = parsed[1]
                         dst = table.setdefault(fen_only, {})

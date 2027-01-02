@@ -27,8 +27,8 @@ for p in (ROOT, SRC, STAGE2):
 from chess_babel import decode_payload_from_games, encode_payload_to_games, parse_clk, resolve_nonce  # noqa: E402
 from cipher import derive_key  # noqa: E402
 from eco import EcoTable  # noqa: E402
-from generate_corpus import BAND_ELOS, load_resign_cfg, load_tc_pool, pick_time_control  # noqa: E402
-from policies import Maia3Policy, configure_determinism  # noqa: E402
+from generate_corpus import BAND_ELOS, load_resign_cfg, load_tc_pool, pick_time_control, stage2_runtime, verify_cuda_model  # noqa: E402
+from policies import Maia3Policy  # noqa: E402
 from quantize import DEFAULT_T  # noqa: E402
 from zala_gru import EXPECTED_SHA256, IntGRU  # noqa: E402
 
@@ -37,6 +37,7 @@ DEFAULT_HELDOUT = Path(r"d:\ScramblesOfBabel\paper\data\heldout.txt")
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Generate Zala-GRU lexical chess slice.")
+    ap.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     ap.add_argument("--heldout", type=Path, default=DEFAULT_HELDOUT)
     ap.add_argument("--bands", default="1100_1200,1900_2000")
     ap.add_argument("--messages-per-band", type=int, default=50)
@@ -44,14 +45,23 @@ def main() -> int:
     ap.add_argument("--out", type=Path, default=ROOT / "data" / "stage2" / "shards" / "gru_lexical_maia3_ac.jsonl")
     args = ap.parse_args()
 
-    runtime_tag = configure_determinism(threads=1)
+    if args.device == "cuda":
+        if args.out.resolve().is_relative_to((ROOT / "data" / "stage2").resolve()):
+            ap.error("Use --out outside data/stage2, e.g. results/stage2_cuda/shards/gru_lexical_maia3_ac.jsonl")
+        if args.out.exists() or args.out.with_name("gru_lexical_meta.json").exists():
+            ap.error("CUDA output or metadata already exists. Choose a new --out folder.")
+        if not (ROOT / "data" / "stage2" / "real_stats.json").is_file():
+            ap.error("Missing data/stage2/real_stats.json")
+    runtime_tag = stage2_runtime(args.device)
     gru = IntGRU()
     assert gru.sha256 == EXPECTED_SHA256, "Unexpected gru.sbn SHA-256!"
     held_bytes = args.heldout.read_bytes()
     held_sha = hashlib.sha256(held_bytes).hexdigest()
     lines = [ln.strip() for ln in held_bytes.decode("utf-8").splitlines() if 15 <= len(ln.strip()) <= 100 and all(32 <= ord(c) <= 126 for c in ln.strip())]
     eco_tbl = EcoTable()
-    pol = Maia3Policy("maia3-5m", device="cpu", dtype="fp64", use_opening_book=False)
+    pol = Maia3Policy("maia3-5m", device=args.device, dtype="fp64", use_opening_book=False)
+    if args.device == "cuda":
+        verify_cuda_model(pol)
     stats_path = ROOT / "data" / "stage2" / "real_stats.json"
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -168,6 +178,7 @@ def main() -> int:
         "heldout_sha256": held_sha,
         "gru_sbn_sha256": gru.sha256,
         "runtime": runtime_tag,
+        "device": args.device,
         "total_games": total_games,
         "summary": summary,
         "elapsed_sec": round(time.time() - t0, 2),
