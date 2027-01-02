@@ -1,0 +1,33 @@
+{
+  "heldout_source": "C:\\Users\\Asus f15\\chess\\third_party\\ScramblesOfBabel\\paper\\data\\heldout.txt",
+  "heldout_sha256": "191c162325f2d3b216254b5bfc1cfc975ed7dd1cdde50f446b23850cf5de7d04",
+  "gru_sbn_sha256": "2b9a26f5679242190b4bcd1f53f4f1a8645b2d9e97493ddfffd0f20f92fd89e9",
+  "runtime": "torch-2.16.0+cu132-cuda13.2-t1-det",
+  "device": "cuda",
+  "total_games": 118,
+  "summary": {
+    "1100_1200": {
+      "messages": 50,
+      "games": 59,
+      "mean_games_per_msg": 1.18,
+      "mean_chars_per_msg": 38.52,
+      "mean_words_per_msg": 7.34,
+      "mean_chars_per_game": 32.64,
+      "mean_words_per_game": 6.22,
+      "gru_bits_per_char": 2.102,
+      "decode_verified_pct": 100.0
+    },
+    "1900_2000": {
+      "messages": 50,
+      "games": 59,
+      "mean_games_per_msg": 1.18,
+      "mean_chars_per_msg": 42.34,
+      "mean_words_per_msg": 8.32,
+      "mean_chars_per_game": 35.88,
+      "mean_words_per_game": 7.05,
+      "gru_bits_per_char": 2.116,
+      "decode_verified_pct": 100.0
+    }
+  },
+  "elapsed_sec": 459.27
+}
